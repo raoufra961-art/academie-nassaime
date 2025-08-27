@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>أكاديمية النسائم</title>
+    <meta name="viewport" content="width=1200">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <nav class="navbar">
+        <span class="nav-title">أكاديمية النسائم للتعليم المتميز و الإبداع</span>
+        <ul class="nav-shortcuts">
+            <li><a href="#" id="home-link">الرئيسية</a></li>
+            <li><a href="#" id="lessons-link">الدروس</a></li>
+            <li><a href="#" id="videos-link">مقاطع الفيديو</a></li>
+            <li><a href="#" id="live-link">الدروس المباشرة</a></li>
+            <li><a href="#contact-section" id="contact-link">تواصل معنا</a></li>
+        </ul>
+    </nav>
+    <div class="main-layout">
+        <aside class="sidebar" id="sidebar">
+            <button id="add-user-btn" style="display:none;">إضافة مستخدم جديد</button>
+            <button id="add-lesson-btn" style="display:none;">إضافة درس جديد</button>
+            <button id="add-video-btn" style="display:none;">تحميل فيديو جديد</button>
+            <button id="show-users-btn" style="display:none;">عرض المستخدمين</button>
+            <button id="add-live-btn" style="display:none;">إضافة رابط درس مباشر</button>
+            <button id="settings-btn" style="display:none;">الإعدادات</button>
+            <button id="admin-panel-btn" style="display:none;">طلبات الدروس المباشرة</button>
+            <button id="logout-btn" style="display:none;">تسجيل الخروج</button>
+        </aside>
+        <div class="content-area">
+            <section id="login-section" class="login-section">
+                <h2>تسجيل الدخول</h2>
+                <form id="login-form">
+                    <input type="text" id="login-username" placeholder="اسم المستخدم" required>
+                    <input type="password" id="login-password" placeholder="كلمة المرور" required>
+                    <button type="submit">دخول</button>
+                </form>
+            </section>
+            <section id="clubs-section">
+                <h2>النوادي المتوفرة في الأكاديمية</h2>
+                <div class="clubs-list">
+                    <div class="club-card">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4341/4341139.png" class="club-img" alt="نادي ألنسائم العلمي">
+                        <div>نادي ألنسائم العلمي</div>
+                    </div>
+                    <div class="club-card">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3522/3522094.png" class="club-img" alt="نادي الأرقم للتحفيظ القرآن الكريم">
+                        <div>نادي الأرقم لتحفيظ القرآن الكريم</div>
+                    </div>
+                    <div class="club-card">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2991/2991126.png" class="club-img" alt="نادي ألطفل المتميز">
+                        <div>نادي ألطفل المتميز</div>
+                    </div>
+                    <div class="club-card">
+                        <img src="https://cdn-icons-png.flaticon.com/512/197/197572.png" class="club-img" alt="نادي اللغات الأجنبية">
+                        <div>نادي اللغات الأجنبية</div>
+                    </div>
+                    <div class="club-card">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1297/1297348.png" class="club-img" alt="نادي الإبداع">
+                        <div>نادي الإبداع</div>
+                    </div>
+                    <div class="club-card">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4321/4321889.png" class="club-img" alt="نادي التفوق">
+                        <div>نادي  التفوق</div>
+                    </div>
+                </div>
+            </section>
+            <section id="platform-content" style="display:none;">
+                <form id="add-user-form" style="display:none;">
+                    <input type="text" id="new-username" placeholder="اسم المستخدم الجديد" required>
+                    <input type="password" id="new-password" placeholder="كلمة المرور" required>
+                    <button type="submit">إضافة</button>
+                </form>
+                <form id="add-live-form" style="display:none;">
+                    <input type="text" id="live-title" placeholder="عنوان الدرس المباشر (مثال: رياضيات - أ. أحمد)" required>
+                    <input type="url" id="live-link-input" placeholder="رابط Google Meet" required>
+                    <button type="submit">إضافة</button>
+                </form>
+                <section id="users-section" style="display:none;">
+                    <h2>المستخدمون</h2>
+                    <table id="users-table">
+                        <thead>
+                            <tr>
+                                <th>اسم المستخدم</th>
+                                <th>كلمة المرور</th>
+                                <th>الحالة</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </section>
+                <section id="lessons-section">
+                    <h2>الدروس</h2>
+                    <input type="file" id="lesson-upload" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" style="display:none;">
+                    <ul id="lessons-list"></ul>
+                </section>
+                <section id="videos-section">
+                    <h2>مقاطع الفيديو</h2>
+                    <input type="file" id="video-upload" accept="video/*" style="display:none;">
+                    <ul id="videos-list"></ul>
+                </section>
+                <section id="live-section" style="display:none;">
+                    <h2>الدروس المباشرة المتوفرة</h2>
+                    <ul id="live-list"></ul>
+                    <!-- نافذة الدفع المنبثقة -->
+                    <div id="live-pay-modal" class="modal" style="display:none;">
+                        <div class="modal-content">
+                            <span class="close-modal" id="close-pay-modal">&times;</span>
+                            <h3 id="pay-modal-title"></h3>
+                            <form id="payment-form">
+                                <input type="hidden" id="pay-live-title">
+                                <label>اسمك الكامل:</label>
+                                <input type="text" id="pay-user-name" required>
+                                <label>البريد الإلكتروني:</label>
+                                <input type="email" id="pay-user-email" required>
+                                <label>رقم الحساب الذي أرسلت منه:</label>
+                                <input type="text" id="pay-account-number" required>
+                                <label>ارفع صورة وصل التحويل (png, jpg):</label>
+                                <input type="file" id="pay-transfer-img" accept="image/png,image/jpeg" required>
+                                <button type="submit">إرسال طلب الحضور والدفع</button>
+                            </form>
+                            <div id="payment-status" style="display:none;"></div>
+                        </div>
+                    </div>
+                    <div id="meet-link-area" style="display:none;">
+                        <h3>تم قبول طلبك! رابط الدرس المباشر:</h3>
+                        <a id="meet-link" href="#" target="_blank" style="font-size:1.12em;color:#3797b8;text-decoration:underline;">Google Meet</a>
+                    </div>
+                </section>
+                <section id="admin-panel" style="display:none;">
+                    <h2>طلبات الدروس المباشرة</h2>
+                    <table id="requests-table" style="width:100%;margin-top:15px;">
+                        <thead>
+                            <tr>
+                                <th>اسم الدرس</th>
+                                <th>الاسم</th>
+                                <th>البريد</th>
+                                <th>رقم الحساب للمرسل</th>
+                                <th>صورة الوصل</th>
+                                <th>الحالة</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </section>
+                <div id="settings-modal" style="display:none;" class="payment-modal">
+                    <div class="payment-content" style="min-width:340px">
+                        <span id="close-settings" style="float:left; cursor:pointer; font-size:1.4em;">&times;</span>
+                        <h3>الإعدادات</h3>
+                        <div id="settings-auth-area">
+                            <label>أدخل كلمة مرور الأدمن للمتابعة</label>
+                            <input type="password" id="settings-auth-pass">
+                            <button id="settings-auth-btn">دخول</button>
+                            <div id="settings-auth-error" style="color:#d74444; display:none; margin-top:7px;">كلمة المرور غير صحيحة!</div>
+                        </div>
+                        <div id="settings-form-area" style="display:none;">
+                            <label>كلمة مرور الأدمن الجديدة</label>
+                            <input type="password" id="settings-admin-pass">
+                            <label>رقم الهاتف للدفع الإلكتروني</label>
+                            <input type="text" id="settings-phone">
+                            <label>رقم الحساب للدفع الإلكتروني</label>
+                            <input type="text" id="settings-account">
+                            <button id="save-settings">حفظ التغييرات</button>
+                            <div id="settings-saved" style="display:none; color:#4ab3d7; margin-top:10px;">
+                                تم حفظ الإعدادات بنجاح!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+<!-- سيكشن معلومات الأكاديمية بشكل أفقي مع خلفية جميلة ونصوص بيضاء -->
+<section class="academy-info-modern" id="contact-section" >
+  <div class="academy-info-col info-col">
+    <h3>معلومات الأكاديمية</h3>
+    <ul>
+      <li><strong>الاسم:</strong> أكاديمية النسائم للتعليم المتميز و الإبداع</li>
+      <li><strong>العنوان:</strong> حي 700 مسكن مقابل قاعة حفلات البهجة الطريق الرئيسي مسيلة </li>
+      <li>
+        <strong>الهاتف:</strong>
+        0659181270
+      </li>
+      <li><strong>الفاكس:</strong> 035364313</li>
+    </ul>
+  </div>
+  <div class="academy-info-col social-col">
+    <h3> انقر على ايقونة الوسيلة التي تريد التواصل معنا بها</h3>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/nassaime28" target="_blank" title="فيسبوك" class="social-icon facebook">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook" />
+      </a>
+      <a href="https://www.facebook.com/nassaime28" target="_blank" title="إنستغرام" class="social-icon instagram">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" />
+      </a>
+      <a href="https://wa.me/213659181270" target="_blank" title="واتساب" class="social-icon whatsapp">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp" />
+      </a>
+      <a href="https://www.tiktok.com/@academy.nassaim" target="_blank" title="تيك توك" class="social-icon tiktok">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/tiktok.svg" alt="TikTok" />
+      </a>
+    </div>
+  </div>
+  <div class="academy-info-col message-col">
+    <h3>تواصل معنا</h3>
+    <p>يمكنك إرسال رسالة مباشرة للأكاديمية عبر البريد الإلكتروني.</p>
+    <button
+      class="send-message-btn"
+      onclick="window.open('mailto:nassaime28@gmail.com?subject=استفسار من موقع الأكاديمية','_blank')">
+      إرسال رسالة
+    </button>
+  </div>
+</section>
+     
+        <footer>
+            <h2>   
+            
+            جميع الحقوق محفوظة © أكاديمية النسائم 2025
+            </h2>
+        <p>  <h3>من تصميم الاستاذ العايب عبد الرؤوف
+          </h3></p>  </footer>
+        </div!-->
+    </div> 
+
+    <script src="script.js"></script>
+</body>
+</html>

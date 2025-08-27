@@ -1,0 +1,437 @@
+body {
+    font-family: 'Tajawal', Arial, sans-serif;
+    background: #f9f9f9;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+}
+.navbar {
+    width: 100%;
+    background: #4ab3d7;
+    color: white;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 100;
+    height: 60px;
+    justify-content: center;
+}
+.navbar .nav-title {
+    position: absolute;
+    right:15px;
+    font-size: 1.6em;
+    font-weight: bold;
+}
+.navbar .nav-shortcuts {
+    list-style: none;
+    display: flex;
+    margin-right: 35px;
+    padding: 0;
+    height: 60px;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    
+}
+.navbar ul li {
+    margin: 0 3px;
+}
+.navbar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1em;
+    padding: 12px 18px;
+    border-radius: 5px;
+    transition: background 0.2s;
+    display: block;
+    
+}
+.navbar ul li a:hover, .navbar ul li a.active {
+    background: #3797b8;
+}
+.main-layout {
+    display: flex;
+    flex-direction: row-reverse;
+    margin-top: 60px;
+}
+.sidebar {
+    width: 230px;
+    background: #eaf6fa;
+    min-height: 100vh;
+    padding: 30px 15px 0 15px;
+    box-shadow: -2px 0 8px #0002;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+    position: fixed;
+    right: 0;
+    top: 60px;
+}
+.sidebar button {
+    width: 100%;
+    margin-bottom: 0;
+    font-size: 1.05em;
+    background: #4ab3d7;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: right;
+    transition: background 0.2s;
+}
+.sidebar button:hover {
+    background: #3797b8;
+}
+.content-area {
+    margin-right: 230px;
+    width: 100%;
+    padding: 0 40px 40px 40px;
+    box-sizing: border-box;
+}
+section {
+    margin: 30px auto 0 auto;
+    background: #fff;
+    padding: 20px 20px 30px 20px;
+    max-width: 900px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #00000012;
+}
+h2 {
+    color: #4ab3d7;
+    margin-top: 0;
+}
+form input, form textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 9px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+button[type="submit"], #payment-form button {
+    background: #4ab3d7;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-bottom: 10px;
+    transition: background 0.2s;
+}
+button[type="submit"]:hover, #payment-form button:hover {
+    background: #3797b8;
+}
+#users-table, #requests-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+#users-table th, #users-table td, #requests-table th, #requests-table td {
+    border: 1px solid #e0e0e0;
+    padding: 7px 5px;
+    text-align: center;
+}
+#users-table th, #requests-table th {
+    background: #f0f8fa;
+}
+#lessons-list, #videos-list, #live-list {
+    list-style: none;
+    padding: 0;
+}
+#lessons-list li, #videos-list li, #live-list li {
+    background: #f4f8fb;
+    margin-bottom: 7px;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.lesson-download, .video-download, .lesson-open, .video-open, .live-join {
+    color: #4ab3d7;
+    text-decoration: underline;
+    margin-right: 10px;
+    cursor: pointer;
+}
+.live-title {
+    font-weight: bold;
+}
+#payment-status {
+    font-size: 1.12em;
+    padding: 12px;
+    border-radius: 7px;
+    margin-top: 14px;
+    text-align: center;
+}
+#payment-status.success {
+    background: #eaf6fa;
+    color: #3797b8;
+    border: 1px solid #4ab3d7;
+}
+#payment-status.error {
+    background: #fbeaea;
+    color: #d74444;
+    border: 1px solid #d74444;
+}
+#meet-link-area {
+    margin-top: 22px;
+    text-align: center;
+}
+#payment-form input[type="file"] {
+    border: none;
+    background: none;
+}
+#live-list .live-link-disabled {
+    color: #888;
+    text-decoration: none;
+    pointer-events: none;
+    cursor: not-allowed;
+    margin-right: 8px;
+}
+#live-list .live-link-enabled {
+    color: #3797b8;
+    text-decoration: underline;
+    cursor: pointer;
+}
+#live-list .delete-live-btn {
+    margin-right: 10px;
+    background: #d74444;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#live-list .delete-live-btn:hover {
+    background: #c30d0d;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    right: 0; left: 0; top: 0; bottom: 0;
+    background: rgba(0,0,0,0.18);
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background: #fff;
+    border-radius: 8px;
+    min-width: 320px;
+    max-width: 98vw;
+    box-shadow: 0 2px 15px #0003;
+    padding: 23px 20px 20px 20px;
+    position: relative;
+}
+.close-modal {
+    position: absolute;
+    left: 17px;
+    top: 9px;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #d74444;
+}
+#requests-table img {
+    max-width: 75px;
+    max-height: 65px;
+    border-radius: 7px;
+    border: 1px solid #ddd;
+}
+footer {
+    text-align: center;
+    padding: 15px 0;
+    background: #333;
+    color: #fff;
+    margin-top: 40px;
+    border-radius: 0 0 10px 10px;
+}
+.clubs-list {
+    /*background-image: url(imag/WhatsApp\ Image\ 2025-08-27\ à\ 04.36.41_9bd2c427.jpg);*/
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 15px;
+    justify-items: center;
+}
+.club-card {
+    background: #eaf6fa;
+    border-radius: 10px;
+    width: 220px;
+    height: 110px;
+    padding: 12px 10px;
+    box-shadow: 0 2px 7px #0001;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+    color: #3797b8;
+    font-size: 1em;
+    text-align: center;
+}
+.club-card:hover {
+    transform: scale(1.04);
+    background: #d0eefb;
+}
+.club-card img.club-img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 6px;
+    margin-bottom: 7px;
+}
+.club-card > div {
+    font-weight: bold;
+    font-size: 1.08em;
+    color: #3797b8;
+    margin: 0 auto;
+    text-align: center;
+}
+.login-section {
+    background-image: url('imag/academy-logo.svg.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.sidebar {
+    background-image: url('imag/academy-logo.svg.png');
+}
+#clubs-section{
+    background-image: url(imag/academy-logo.svg.png);
+}
+ 
+ /* سيكشن معلومات الأكاديمية بشكل أفقي مع خلفية متدرجة ونصوص بيضاء */
+.academy-info-modern {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  align-items: stretch;
+  background-color:  #191654 ;
+  /*background: linear-gradient(110deg, #43c6ac 0%, #191654 100%);*/
+  border-radius: 18px;
+  margin: 38px auto 0 auto;
+  padding: 36px 18px 32px 18px;
+  max-width: 1100px;
+  box-shadow: 0 4px 24px #19165426;
+  flex-wrap: wrap;
+}
+
+.academy-info-col {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255,255,255,0.09);
+  border-radius: 14px;
+  min-width: 240px;
+  max-width: 330px;
+  padding: 24px 18px 18px 18px;
+  color: #fff;
+  box-shadow: 0 2px 12px #0002;
+  flex: 1 1 260px;
+  margin: 0 0 0 0;
+}
+
+.academy-info-col h3 {
+  color: #fff;
+  margin-bottom: 16px;
+  font-size: 1.15em;
+  font-weight: bold;
+  text-shadow: 0 2px 12px #0002;
+}
+.info-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.06em;
+}
+.info-col li {
+  margin-bottom: 12px;
+  color: #fff;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.info-col li strong {
+  color: #e3fffc;
+  margin-left: 6px;
+  font-weight: bold;
+}
+.info-col a {
+  color: #fff;
+  text-decoration: underline dashed;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+/* وسائل التواصل */
+.social-col .social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 12px;
+  justify-content: flex-start;
+}
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.16);
+  transition: background 0.19s, transform 0.14s;
+  box-shadow: 0 1px 5px #0001;
+}
+.social-icon img {
+  width: 26px;
+  height: 26px;
+  filter: brightness(5) invert(1);
+}
+.social-icon.facebook:hover { background: #1877f2; }
+.social-icon.instagram:hover { background: #e1306c; }
+.social-icon.whatsapp:hover { background: #25d366; }
+.social-icon.tiktok:hover { background: #010101; }
+.social-icon:hover { transform: scale(1.13); }
+
+/* كارت إرسال الرسالة */
+.message-col p {
+  margin-bottom: 20px;
+  color: #e3fffc;
+  font-size: 1.06em;
+  font-weight: 400;
+}
+.send-message-btn {
+  background: #e1306c;
+  color: #fff;
+  padding: 13px 32px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1.09em;
+  cursor: pointer;
+  transition: background 0.17s;
+  box-shadow: 0 2px 10px #0001;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.send-message-btn:hover {
+  background: #191654;
+}
+
+/* موبايل */
+@media (max-width: 900px) {
+  .academy-info-modern {
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 6px 18px 6px;
+    max-width: 98vw;
+  }
+  .academy-info-col {
+    max-width: 99vw;
+  }
+}html {
+  scroll-behavior: smooth;
+}
